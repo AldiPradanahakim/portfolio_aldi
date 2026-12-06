@@ -38,13 +38,17 @@ function Card({
   project,
   index,
   category,
+  open,
+  onToggle,
 }: {
   project: Project;
   index: number;
   category: string;
+  /** Owned by Work: opening a card unpins the rail, so the parent has to know which one is open. */
+  open: boolean;
+  onToggle: () => void;
 }) {
   const { t, lang } = useLang();
-  const [open, setOpen] = useState(false);
   const initials = project.name
     .split(" ")
     .map((word) => word[0])
@@ -52,7 +56,7 @@ function Card({
     .slice(0, 2);
 
   return (
-    <article className={cx("rail-card", open && "is-open")}>
+    <article className={cx("rail-card", open && "is-open")} data-slug={project.slug}>
       <div className="rail-card-media">
         <LaptopFrame
           src={project.cover}
@@ -76,7 +80,7 @@ function Card({
             type="button"
             aria-expanded={open}
             aria-label={`${open ? t(T.hideDetails) : t(T.details)} — ${project.name}`}
-            onClick={() => setOpen(!open)}
+            onClick={onToggle}
             className="case-toggle"
           >
             {open ? t(T.hideDetails) : t(T.details)}
@@ -169,11 +173,21 @@ export function Work() {
   const { t } = useLang();
   const { content } = useContent();
   const [filter, setFilter] = useState<Filter>("all");
+  /** Slug of the open case study, or null. While one is open the rail stops being pinned, so the
+   *  detail can grow past the viewport instead of being clipped by the pin's `overflow: hidden`. */
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+  const reading = openSlug !== null;
 
   const railRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
   const rulerRef = useRef<HTMLSpanElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  /** Card position within the track to re-centre once the rail is pinned again after a close. */
+  const restoreRef = useRef<number | null>(null);
+  /** Bumped on every close, so the re-centre effect runs after the collapse animation. */
+  const [restoreTick, setRestoreTick] = useState(0);
+  /** Last measured card pitch and travel, so a card can be centred after the pin is released. */
+  const geoRef = useRef({ step: 0, travel: 0 });
 
   const projects = useMemo(
     () => [...content.projects].sort((a, b) => a.order - b.order),
@@ -204,6 +218,16 @@ export function Work() {
     const pin = pinRef.current;
     const track = trackRef.current;
     if (!rail || !pin || !track) return;
+
+    // A case study is open: the rail must grow with the detail instead of clipping it against the
+    // pin's fixed one-viewport box. The page height comes from the content now, and the scroll
+    // mapping is left alone — the card the reader opened must not slide away under the pointer.
+    // Closing re-runs this effect, which measures and pins again.
+    if (reading) {
+      rail.style.removeProperty("height");
+      track.classList.remove("is-snapping");
+      return;
+    }
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -333,6 +357,7 @@ export function Work() {
       track.style.setProperty("--travel", `${travel}px`);
       rail.style.height = `${Math.round(travel + hold + window.innerHeight)}px`;
       snaps = cards.map((_, i) => i * step);
+      geoRef.current = { step, travel };
 
       update();
     };
@@ -349,7 +374,86 @@ export function Work() {
       window.removeEventListener("resize", measure);
       observer.disconnect();
     };
-  }, [filter]);
+  }, [filter, reading]);
+
+  /** Opening a detail unpins the rail, so the card has to be brought back under the nav: the pin
+   *  used to hold it there, and without this the released card sat above the viewport. The target is
+   *  the detail panel, not the card's top — the whole point of opening is to read, and the text
+   *  starts below the device. */
+  useEffect(() => {
+    if (!openSlug) return;
+
+    // Centre the opened card first: the pin held whichever card was centred while sliding, but the
+    // click can land on a card still half off-screen to the right. Releasing the pin without this
+    // left the detail panel hanging past the viewport edge.
+    const track = trackRef.current;
+    const cards = track ? Array.from(track.children) as HTMLElement[] : [];
+    const position = cards.findIndex((card) => card.dataset.slug === openSlug);
+    const { step, travel } = geoRef.current;
+    if (track && step > 0 && travel > 0 && position >= 0) {
+      const target = Math.min(position * step, travel);
+      track.style.setProperty("--p", (target / travel).toFixed(4));
+    }
+
+    let frame = 0;
+    // the panel expands over 420ms; measuring before it settles scrolls to a height that no longer
+    // exists once the text is laid out
+    const timer = window.setTimeout(() => {
+      frame = requestAnimationFrame(() => {
+        const card = railRef.current?.querySelector<HTMLElement>(
+          ".rail-card.is-open",
+        );
+        if (!card) return;
+        // Park the card's top just under the nav. Scrolling further, to the detail's last line, cut
+        // the device in half against the floating nav; the page scrolls normally from here, so the
+        // detail is read in full without any element being sliced.
+        const top = card.getBoundingClientRect().top + window.scrollY - 88;
+        window.scrollTo({ top, behavior: "auto" });
+      });
+    }, 480);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [openSlug]);
+
+  /** Closing collapses the detail over 420ms and shrinks the rail back to one screen per card. The
+   *  re-centre waits for that to land: measuring mid-animation scrolled to an offset the shrinking
+   *  rail then clamped, which left the reader on the first card instead of the one they closed. */
+  useEffect(() => {
+    if (!restoreTick) return;
+    let frame = 0;
+    const timer = window.setTimeout(() => {
+      frame = requestAnimationFrame(() => {
+        const rail = railRef.current;
+        const track = trackRef.current;
+        const position = restoreRef.current;
+        const { step, travel } = geoRef.current;
+        if (!rail || !track || position === null || step <= 0 || travel <= 0) return;
+        const target = Math.min(position * step, travel);
+        const origin = rail.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: origin + Math.round(window.innerHeight * 0.25) + target,
+          behavior: "auto",
+        });
+        track.style.setProperty("--p", (target / travel).toFixed(4));
+      });
+    }, 480);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
+  }, [restoreTick]);
+
+  const toggleCard = (slug: string, position: number) => {
+    if (openSlug === slug) {
+      restoreRef.current = position;
+      setOpenSlug(null);
+      setRestoreTick((tick) => tick + 1);
+    } else {
+      setOpenSlug(slug);
+    }
+  };
 
   const categoryLabel = (project: Project) => {
     const label = content.categories.find(
@@ -372,7 +476,12 @@ export function Work() {
               key={option.id}
               type="button"
               aria-pressed={filter === option.id}
-              onClick={() => setFilter(option.id)}
+              onClick={() => {
+                setFilter(option.id);
+                // the open card may not exist under the new filter, which would leave the rail
+                // unpinned with nothing open
+                setOpenSlug(null);
+              }}
               className={cx("work-filter", filter === option.id && "is-on")}
             >
               {t(option.label)}
@@ -386,7 +495,11 @@ export function Work() {
       ) : (
         <div
           ref={railRef}
-          className={cx("work-rail", shown.length === 1 && "is-single")}
+          className={cx(
+            "work-rail",
+            shown.length === 1 && "is-single",
+            reading && "is-reading",
+          )}
           style={{ "--n": shown.length } as React.CSSProperties}
         >
           <div ref={pinRef} className="work-rail-pin">
@@ -402,12 +515,14 @@ export function Work() {
               </div>
             )}
             <div ref={trackRef} className="work-rail-track">
-              {shown.map((project) => (
+              {shown.map((project, position) => (
                 <Card
                   key={project.slug}
                   project={project}
                   index={projects.indexOf(project)}
                   category={categoryLabel(project)}
+                  open={openSlug === project.slug}
+                  onToggle={() => toggleCard(project.slug, position)}
                 />
               ))}
             </div>

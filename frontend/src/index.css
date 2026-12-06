@@ -1156,6 +1156,29 @@
     transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Reading a case study: the pin is released, so the card grows to its full height and the page
+     scrolls through it instead of clipping the detail at one viewport. The track keeps its current
+     translate, so the card the reader opened stays where it was; `overflow-x: clip` keeps the other
+     cards, which sit outside the panel, from widening the page. Closing re-pins the rail. */
+  .work-rail.is-reading {
+    height: auto;
+    overflow-x: clip;
+  }
+  .work-rail.is-reading .work-rail-pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+    padding-bottom: clamp(2rem, 5vw, 4rem);
+  }
+  /* The rail is full-bleed, so the cards on either side stayed visible beside the open detail —
+     a laptop lid peeking in from the right edge read as a broken layout. They keep their space
+     (the track's geometry is unchanged) but stop painting. */
+  .work-rail.is-reading .rail-card:not(.is-open) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   /* The ruler: a hairline scale with one tick per project and a hollow box on the current one.
      The connecting hairline is what makes it read as a measuring scale rather than four stray
      marks — without it the ticks float and look like leftover UI. */
@@ -1343,7 +1366,7 @@
        side, shrinking a 350px card to 285px and starting it 78px in from the shell edge. */
     .work-rail { height: auto; margin-inline: 0; }
     .work-rail-pin { position: static; height: auto; padding-top: 0; overflow: visible; }
-    .work-rail-track { display: block; transform: none; padding-inline: 0; }
+    .work-rail-track { display: block; width: 100%; transform: none; padding-inline: 0; }
     /* a wide-but-short window (a laptop in landscape, a phone on its side) would otherwise stretch
        one stacked card across the whole shell, so the device mockup alone becomes a screen tall;
        the cap only bites there, since a phone's shell is already narrower than 40rem */
