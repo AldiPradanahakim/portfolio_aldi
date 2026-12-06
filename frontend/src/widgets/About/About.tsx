@@ -11,7 +11,7 @@ import { SplitText } from '../../motion/SplitText';
 const T = {
   eyebrow: { en: 'About', id: 'Tentang' },
   title: { en: 'Who you would be working with', id: 'Siapa yang akan mengerjakan proyek Anda' },
-  projects: { en: 'Projects shipped', id: 'Proyek selesai' },
+  projects: { en: 'Projects', id: 'Proyek' },
   tech: { en: 'Technologies', id: 'Teknologi' },
   milestones: { en: 'Milestones', id: 'Tonggak' },
 };

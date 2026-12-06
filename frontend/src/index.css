@@ -598,6 +598,12 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
+  /* The tech band keeps running under the pointer: hovering to read a label used to freeze it,
+     which read as the ticker breaking mid-run. The hero and footer marquees still pause. */
+  .marquee.stack-band:hover .marquee-track,
+  .marquee.stack-band:focus-within .marquee-track {
+    animation-play-state: running;
+  }
   .stack-item {
     /* 1.4rem of tracking, not 0.24em: the reference spaces the labels so each one reads as its own
        station on the band */
@@ -1106,7 +1112,7 @@
   .work-rail {
     position: relative;
     height: 100svh;
-    margin-top: 1.25rem;
+    margin-top: 0.5rem;
     margin-inline: calc(50% - 50vw);
   }
   .work-rail-pin {
@@ -1115,10 +1121,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    /* Top-aligned, not centred: the card is ~440px tall in an ~800px viewport, so centring it left
+       190px of dead air between the filter row and the ruler. Anchoring the panel just under the nav
+       pill (55px tall, 12px from the top) puts the ruler at 92px and hands the leftover space to the
+       bottom of the pin, where it reads as breathing room instead of a hole above the content. */
+    justify-content: flex-start;
+    /* 5rem: the nav pill ends 67px from the top, so the ruler keeps 13px of clearance once the pin
+       sticks, and the gap under the filter row stays one line of air instead of a hole. */
+    padding-top: 5rem;
     /* the ruler needs its own seam: at 0.85rem it sat 15px under the nav pill and read as part of
        the header rather than as the panel's indicator */
-    gap: clamp(1.6rem, 3vw, 2.75rem);
+    gap: clamp(1rem, 1.5vw, 1.5rem);
     height: 100svh;
     overflow: hidden;
   }
@@ -1315,7 +1328,7 @@
   /* One card means nothing to slide: without this the rail still reserves 90vh of empty scroll
      and the reader scrolls through blank space to reach nothing. */
   .work-rail.is-single { height: auto; margin-right: 0; }
-  .work-rail.is-single .work-rail-pin { position: static; height: auto; overflow: visible; }
+  .work-rail.is-single .work-rail-pin { position: static; height: auto; padding-top: 0; overflow: visible; }
   .work-rail.is-single .work-rail-track { transform: none; }
 
   /* Below 900px the rail is dropped: pinning a card on a phone leaves no room to read, and a
@@ -1329,7 +1342,7 @@
        pinned viewport. Stacked, both only inset the cards: the track kept 20vw of padding on each
        side, shrinking a 350px card to 285px and starting it 78px in from the shell edge. */
     .work-rail { height: auto; margin-inline: 0; }
-    .work-rail-pin { position: static; height: auto; overflow: visible; }
+    .work-rail-pin { position: static; height: auto; padding-top: 0; overflow: visible; }
     .work-rail-track { display: block; transform: none; padding-inline: 0; }
     /* a wide-but-short window (a laptop in landscape, a phone on its side) would otherwise stretch
        one stacked card across the whole shell, so the device mockup alone becomes a screen tall;
@@ -1357,7 +1370,6 @@
     /* the nav pill floats over the content, so the first card needs to clear it */
     .rail-card:first-child { scroll-margin-top: 6rem; }
     .work-rail { padding-top: 1.5rem; }
-    .rail-hint { display: none; }
   }
 
 /* ---------- journey route ---------- */

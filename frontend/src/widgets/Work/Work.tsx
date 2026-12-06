@@ -1,41 +1,58 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
-import { useContent } from '../../data';
-import type { CategoryId, Project } from '../../content';
-import { Section } from '../../shared/components/Section';
-import { LaptopFrame } from '../../shared/components/LaptopFrame';
-import { useLang } from '../../shared/context/language';
-import { cx } from '../../shared/lib/cn';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { useContent } from "../../data";
+import type { CategoryId, Project } from "../../content";
+import { Section } from "../../shared/components/Section";
+import { LaptopFrame } from "../../shared/components/LaptopFrame";
+import { useLang } from "../../shared/context/language";
+import { cx } from "../../shared/lib/cn";
 
-type Filter = CategoryId | 'all';
+type Filter = CategoryId | "all";
 
 const T = {
-  eyebrow: { en: 'Selected work', id: 'Karya pilihan' },
-  title: { en: 'Four systems, built end to end', id: 'Empat sistem, dibangun sampai selesai' },
-  lead: {
-    en: 'Every one of these runs in production — the numbers are measured, not estimated.',
-    id: 'Semua pernah dipakai — angkanya diukur, bukan diperkirakan.',
+  eyebrow: { en: "Selected work", id: "Karya pilihan" },
+  title: {
+    en: "Systems built end to end",
+    id: "Sistem yang dibangun sampai selesai",
   },
-  all: { en: 'All', id: 'Semua' },
-  details: { en: 'Read the technical detail', id: 'Baca detail teknis' },
-  hideDetails: { en: 'Close the detail', id: 'Tutup detail' },
-  problem: { en: 'The problem', id: 'Masalahnya' },
-  solution: { en: 'What I built', id: 'Yang saya bangun' },
-  demo: { en: 'Live demo', id: 'Demo' },
-  repo: { en: 'Repository', id: 'Repositori' },
-  empty: { en: 'No projects in this category yet.', id: 'Belum ada proyek pada kategori ini.' },
-  hint: { en: 'Scroll to move through the work', id: 'Gulir untuk berpindah proyek' },
+  lead: {
+    en: "Course projects, team builds, and personal work — every stack and figure on these cards comes from the project itself.",
+    id: "Proyek kuliah, kerja tim, dan proyek pribadi — setiap teknologi dan angka di kartu ini berasal dari proyeknya sendiri.",
+  },
+  all: { en: "All", id: "Semua" },
+  details: { en: "Read the technical detail", id: "Baca detail teknis" },
+  hideDetails: { en: "Close the detail", id: "Tutup detail" },
+  problem: { en: "The problem", id: "Masalahnya" },
+  solution: { en: "What I built", id: "Yang saya bangun" },
+  demo: { en: "Live demo", id: "Demo" },
+  repo: { en: "Repository", id: "Repositori" },
+  empty: {
+    en: "No projects in this category yet.",
+    id: "Belum ada proyek pada kategori ini.",
+  },
 };
 
 /** One case study: the product on an iMac, the copy beneath it. */
-function Card({ project, index, category }: { project: Project; index: number; category: string }) {
+function Card({
+  project,
+  index,
+  category,
+}: {
+  project: Project;
+  index: number;
+  category: string;
+}) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState(false);
-  const initials = project.name.split(' ').map((word) => word[0]).join('').slice(0, 2);
+  const initials = project.name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2);
 
   return (
-    <article className={cx('rail-card', open && 'is-open')}>
+    <article className={cx("rail-card", open && "is-open")}>
       <div className="rail-card-media">
         <LaptopFrame
           src={project.cover}
@@ -47,7 +64,7 @@ function Card({ project, index, category }: { project: Project; index: number; c
       <div className="rail-card-body">
         <div className="case-head">
           <span aria-hidden="true" className="case-index">
-            {String(index + 1).padStart(2, '0')}
+            {String(index + 1).padStart(2, "0")}
           </span>
           <h3 className="case-name">{project.name}</h3>
         </div>
@@ -65,7 +82,9 @@ function Card({ project, index, category }: { project: Project; index: number; c
             {open ? t(T.hideDetails) : t(T.details)}
             <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
           </button>
-          <span className="case-meta">{category} · {project.year}</span>
+          <span className="case-meta">
+            {category} · {project.year}
+          </span>
         </div>
       </div>
 
@@ -83,7 +102,9 @@ function Card({ project, index, category }: { project: Project; index: number; c
         </dl>
         <ul className="case-stack">
           {project.stack.map((item) => (
-            <li key={item} className="chip">{item}</li>
+            <li key={item} className="chip">
+              {item}
+            </li>
           ))}
         </ul>
       </div>
@@ -92,7 +113,7 @@ function Card({ project, index, category }: { project: Project; index: number; c
         {open && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
             className="case-detail-wrap"
@@ -100,23 +121,39 @@ function Card({ project, index, category }: { project: Project; index: number; c
             <div key={lang} className="case-detail">
               <div>
                 <p className="eyebrow">{t(T.problem)}</p>
-                <p className="mt-2 text-small text-chalk-muted">{t(project.problem)}</p>
+                <p className="mt-2 text-small text-chalk-muted">
+                  {t(project.problem)}
+                </p>
               </div>
 
               <div>
                 <p className="eyebrow">{t(T.solution)}</p>
-                <p className="mt-2 text-small text-chalk-muted">{t(project.solution)}</p>
+                <p className="mt-2 text-small text-chalk-muted">
+                  {t(project.solution)}
+                </p>
               </div>
 
               <div className="case-detail-actions">
                 {project.links.demo && (
-                  <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="work-link">
-                    {t(T.demo)} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <a
+                    href={project.links.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work-link"
+                  >
+                    {t(T.demo)}{" "}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}
                 {project.links.repo && (
-                  <a href={project.links.repo} target="_blank" rel="noopener noreferrer" className="work-link">
-                    {t(T.repo)} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <a
+                    href={project.links.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work-link"
+                  >
+                    {t(T.repo)}{" "}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -131,8 +168,7 @@ function Card({ project, index, category }: { project: Project; index: number; c
 export function Work() {
   const { t } = useLang();
   const { content } = useContent();
-  const [filter, setFilter] = useState<Filter>('all');
-  const reduced = useReducedMotion();
+  const [filter, setFilter] = useState<Filter>("all");
 
   const railRef = useRef<HTMLDivElement | null>(null);
   const pinRef = useRef<HTMLDivElement | null>(null);
@@ -144,10 +180,14 @@ export function Work() {
     [content.projects],
   );
   const options: { id: Filter; label: { en: string; id: string } }[] = [
-    { id: 'all', label: T.all },
-    ...content.categories.map((category) => ({ id: category.id, label: category.label })),
+    { id: "all", label: T.all },
+    ...content.categories.map((category) => ({
+      id: category.id,
+      label: category.label,
+    })),
   ];
-  const shown = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+  const shown =
+    filter === "all" ? projects : projects.filter((p) => p.category === filter);
 
   /**
    * Pinned horizontal scroll, driven by a plain scroll listener rather than a Motion progress
@@ -165,7 +205,9 @@ export function Work() {
     const track = trackRef.current;
     if (!rail || !pin || !track) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     let travel = 0;
     let hold = 0;
     let snaps: number[] = [];
@@ -176,20 +218,23 @@ export function Work() {
       const scrolled = -rail.getBoundingClientRect().top;
       // hold first, then one pixel of slide per pixel of scroll — no easing, so the movement is
       // exactly the gesture and cannot run ahead of or lag behind it
-      const p = travel > 0 ? Math.min(1, Math.max(0, (scrolled - hold) / travel)) : 0;
-      track.style.setProperty('--p', p.toFixed(4));
+      const p =
+        travel > 0 ? Math.min(1, Math.max(0, (scrolled - hold) / travel)) : 0;
+      track.style.setProperty("--p", p.toFixed(4));
       // The hollow box slides along the scale by the same progress the track uses. It is positioned
       // in pixels rather than by a percentage: the ticks are a flex row of fixed widths, so a
       // percentage of the row would drift from them.
       const mark = rulerRef.current;
       const ruler = mark?.parentElement;
       if (mark && ruler) {
-        const ticks = Array.from(ruler.querySelectorAll<HTMLElement>('.rail-ruler-tick'));
+        const ticks = Array.from(
+          ruler.querySelectorAll<HTMLElement>(".rail-ruler-tick"),
+        );
         if (ticks.length > 1) {
           // read the real tick offsets: the row is space-between, so equal gaps are not guaranteed
           const first = ticks[0].offsetLeft;
           const last = ticks[ticks.length - 1].offsetLeft;
-          mark.style.setProperty('--mark-x', `${first + p * (last - first)}px`);
+          mark.style.setProperty("--mark-x", `${first + p * (last - first)}px`);
         }
       }
     };
@@ -207,7 +252,10 @@ export function Work() {
       // after the rail had been scrolled past — `at` grows beyond `travel`, `near` clamps to the last
       // card, and the page was yanked back into the work section so the footer could not be reached.
       if (at < -2 || at > travel + 2) return;
-      const near = snaps.reduce((best, s) => (Math.abs(s - at) < Math.abs(best - at) ? s : best), snaps[0]);
+      const near = snaps.reduce(
+        (best, s) => (Math.abs(s - at) < Math.abs(best - at) ? s : best),
+        snaps[0],
+      );
       if (Math.abs(near - at) < 2) return;
 
       // Scroll position moves INSTANTLY to the exact target; the track animates there with a
@@ -216,16 +264,19 @@ export function Work() {
       // height changing), and every later nudge resumed from the wrong offset.
       const origin = rail.getBoundingClientRect().top + window.scrollY;
       settling = true;
-      window.scrollTo({ top: origin + hold + near, behavior: 'auto' });
+      window.scrollTo({ top: origin + hold + near, behavior: "auto" });
 
       if (!reduced) {
-        track.classList.add('is-snapping');
-        track.style.setProperty('--p', (near / travel).toFixed(4));
+        track.classList.add("is-snapping");
+        track.style.setProperty("--p", (near / travel).toFixed(4));
       }
-      window.setTimeout(() => {
-        track.classList.remove('is-snapping');
-        settling = false;
-      }, reduced ? 0 : 380);
+      window.setTimeout(
+        () => {
+          track.classList.remove("is-snapping");
+          settling = false;
+        },
+        reduced ? 0 : 380,
+      );
     };
 
     const schedule = () => {
@@ -248,10 +299,12 @@ export function Work() {
       // here would override that `height: auto` and leave the rail reserving one screen while its
       // stacked cards are taller — they then spill over the Contact band and the footer. So there
       // the rail is handed back to CSS untouched.
-      if (window.matchMedia('(max-width: 899px), (max-height: 559px)').matches) {
-        rail.style.removeProperty('height');
-        track.style.removeProperty('--travel');
-        track.classList.remove('is-snapping');
+      if (
+        window.matchMedia("(max-width: 899px), (max-height: 559px)").matches
+      ) {
+        rail.style.removeProperty("height");
+        track.style.removeProperty("--travel");
+        track.classList.remove("is-snapping");
         travel = 0;
         snaps = [];
         update();
@@ -264,19 +317,20 @@ export function Work() {
       const panel = Math.round(
         Math.min(pin.clientWidth * 0.74, (window.innerHeight - 170) * (5 / 3)),
       );
-      track.style.setProperty('--panel', `${panel}px`);
+      track.style.setProperty("--panel", `${panel}px`);
       // the ruler is a sibling of the track, so the width has to be published on the pin too
-      pin.style.setProperty('--panel', `${panel}px`);
+      pin.style.setProperty("--panel", `${panel}px`);
 
       // Travel runs centre to centre, not edge to edge: the rail is inset by half a viewport on
       // both sides so the first and last card can sit centred, which is what makes a snap land in
       // the middle of the screen instead of jammed against the left edge.
       const cards = Array.from(track.children) as HTMLElement[];
-      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
+      const step =
+        cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 0;
       travel = Math.max(0, step * (cards.length - 1));
 
       hold = Math.round(window.innerHeight * 0.25);
-      track.style.setProperty('--travel', `${travel}px`);
+      track.style.setProperty("--travel", `${travel}px`);
       rail.style.height = `${Math.round(travel + hold + window.innerHeight)}px`;
       snaps = cards.map((_, i) => i * step);
 
@@ -284,26 +338,33 @@ export function Work() {
     };
 
     measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
     const observer = new ResizeObserver(measure);
     observer.observe(track);
 
     return () => {
       window.clearTimeout(idle);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', measure);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
       observer.disconnect();
     };
   }, [filter]);
 
   const categoryLabel = (project: Project) => {
-    const label = content.categories.find((c) => c.id === project.category)?.label;
+    const label = content.categories.find(
+      (c) => c.id === project.category,
+    )?.label;
     return label ? t(label) : project.category;
   };
 
   return (
-    <Section id="work" eyebrow={t(T.eyebrow)} title={t(T.title)} lead={t(T.lead)}>
+    <Section
+      id="work"
+      eyebrow={t(T.eyebrow)}
+      title={t(T.title)}
+      lead={t(T.lead)}
+    >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div role="group" className="flex flex-wrap items-center gap-2">
           {options.map((option) => (
@@ -312,17 +373,12 @@ export function Work() {
               type="button"
               aria-pressed={filter === option.id}
               onClick={() => setFilter(option.id)}
-              className={cx('work-filter', filter === option.id && 'is-on')}
+              className={cx("work-filter", filter === option.id && "is-on")}
             >
               {t(option.label)}
             </button>
           ))}
         </div>
-        {/* the pinned rail is not obvious on a laptop: without a line saying so, a reader stops
-            at the first card and never learns the rest exist */}
-        {!reduced && shown.length > 1 && (
-          <p aria-hidden="true" className="rail-hint">{t(T.hint)}</p>
-        )}
       </div>
 
       {shown.length === 0 ? (
@@ -330,8 +386,8 @@ export function Work() {
       ) : (
         <div
           ref={railRef}
-          className={cx('work-rail', shown.length === 1 && 'is-single')}
-          style={{ '--n': shown.length } as React.CSSProperties}
+          className={cx("work-rail", shown.length === 1 && "is-single")}
+          style={{ "--n": shown.length } as React.CSSProperties}
         >
           <div ref={pinRef} className="work-rail-pin">
             {/* The ruler from the reference: one tick per project with a hollow box on the current

@@ -16,10 +16,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { id: 'PHP 8.3', en: 'PHP 8.3' },
       { id: 'Laravel 13', en: 'Laravel 13' },
+      { id: 'CodeIgniter 4', en: 'CodeIgniter 4' },
       { id: 'Node.js 20', en: 'Node.js 20' },
       { id: 'Express', en: 'Express' },
+      { id: 'Go (Golang)', en: 'Go (Golang)' },
+      { id: 'Odoo / ERP', en: 'Odoo / ERP' },
       { id: 'TypeScript', en: 'TypeScript' },
       { id: 'REST API', en: 'REST API' },
+    ],
+  },
+  {
+    id: 'bahasa',
+    title: { id: 'Bahasa pemrograman', en: 'Programming languages' },
+    items: [
+      { id: 'C# / .NET', en: 'C# / .NET' },
+      { id: 'C++', en: 'C++' },
+      { id: 'Java (Swing)', en: 'Java (Swing)' },
     ],
   },
   {
@@ -44,8 +56,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: [
       { id: 'PostgreSQL 14', en: 'PostgreSQL 14' },
       { id: 'MySQL / MariaDB', en: 'MySQL / MariaDB' },
+      { id: 'Microsoft SQL Server (T-SQL)', en: 'Microsoft SQL Server (T-SQL)' },
       { id: 'Eloquent & migrasi Laravel', en: 'Eloquent & Laravel migrations' },
       { id: 'Sequelize', en: 'Sequelize' },
+    ],
+  },
+  {
+    id: 'game',
+    title: { id: 'Game & multimedia', en: 'Games & multimedia' },
+    items: [
+      { id: 'Unity3D', en: 'Unity3D' },
+      { id: 'Adobe Animate', en: 'Adobe Animate' },
     ],
   },
   {
@@ -88,6 +109,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     title: { id: 'Operasional & pengujian', en: 'Operations & testing' },
     items: [
       { id: 'Git', en: 'Git' },
+      { id: 'Docker', en: 'Docker' },
+      { id: 'Docker Compose', en: 'Docker Compose' },
       { id: 'Composer & npm', en: 'Composer & npm' },
       { id: 'PHPUnit', en: 'PHPUnit' },
       { id: 'Supervisor', en: 'Supervisor' },

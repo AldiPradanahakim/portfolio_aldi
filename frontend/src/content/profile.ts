@@ -45,7 +45,7 @@ export const PROFILE: Profile = {
   },
 
   socials: [
-    { label: 'WhatsApp', url: 'https://wa.me/6281573384106', icon: 'whatsapp' },
+    { label: 'WhatsApp', url: 'https://wa.me/6285885171933', icon: 'whatsapp' },
     {
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/aldi-pradana-hakim-029b98422',

@@ -11,6 +11,8 @@ export const CATEGORIES: { id: CategoryId; label: L }[] = [
   { id: 'pos-retail', label: { id: 'POS & Ritel', en: 'POS & Retail' } },
   { id: 'marketplace', label: { id: 'Marketplace', en: 'Marketplace' } },
   { id: 'web-app', label: { id: 'Aplikasi Web', en: 'Web Application' } },
+  { id: 'game', label: { id: 'Game & Multimedia', en: 'Games & Multimedia' } },
+  { id: 'desktop', label: { id: 'Aplikasi Desktop', en: 'Desktop Application' } },
 ];
 
 export const PROJECTS: Omit<Project, 'order'>[] = [
@@ -510,6 +512,320 @@ export const PROJECTS: Omit<Project, 'order'>[] = [
     ],
     cover: '/images/projects/podcentral-01.svg',
     gallery: ['/images/projects/podcentral-01.svg'],
+    links: {},
+  },
+
+  {
+    slug: 'phantom-hunter',
+    name: 'Phantom Hunter: Indonesia',
+    category: 'game',
+    year: '2025',
+    featured: false,
+    status: 'in-development',
+    role: {
+      id: 'Backend / full-stack developer di tim 3G',
+      en: 'Backend / full-stack developer on team 3G',
+    },
+    tagline: {
+      id: 'Horror shooter 2D bertema alam gaib Nusantara: Mahmud memburu Banaspati, Tuyul, dan Genderuwo melintasi kuburan angker serta rumah sakit terbengkalai.',
+      en: 'A 2D horror shooter set in the Nusantara spirit world: Mahmud hunts Banaspati, Tuyul, and Genderuwo through a haunted cemetery and an abandoned hospital.',
+    },
+    summary: {
+      id: 'Phantom Hunter: Indonesia adalah game tembak-menembak 2D dengan elemen survival untuk pemain mobile. Pemain mengendalikan Mahmud, pemburu entitas mistis, lewat joystick virtual di kiri dan tombol tembak di kanan; senjata utamanya senjata api sederhana, ditambah kemampuan penyembuhan untuk memulihkan diri. Setiap peta dihuni entitas khas Indonesia dan ditutup satu boss: Kuburan Angker (Banaspati, Tuyul, Genderuwo) dan Rumah Sakit Terbengkalai (Suster Ngesot, Pocong, Kuntilanak), dengan Candi Tua sebagai peta berikutnya. Dibangun dengan Unity3D bersama tim 3G (Good Game Gaming); saya memegang sisi backend dan full-stack.',
+      en: 'Phantom Hunter: Indonesia is a 2D shooter with survival elements for mobile players. The player controls Mahmud, a phantom hunter, with a virtual joystick on the left and a fire button on the right; his main weapon is a simple firearm, backed by a healing ability that restores his health. Each map is populated by Indonesian entities and closed by a boss: the Haunted Cemetery (Banaspati, Tuyul, Genderuwo) and the Abandoned Hospital (Suster Ngesot, Pocong, Kuntilanak), with an Ancient Temple lined up next. Built in Unity3D with team 3G (Good Game Gaming); I worked on the backend and full-stack side.',
+    },
+    problem: {
+      id: 'Mitologi dan cerita supranatural Indonesia sangat kaya, tetapi pasar game horor lokal justru didominasi tema Barat sehingga representasi Indonesia masih minim. Di sisi lain, minat pemain remaja dan dewasa muda terhadap konten horor lokal terus naik, dan belum banyak game mobile yang menempatkan entitas Nusantara sebagai inti permainan.',
+      en: 'Indonesia\u2019s mythology and supernatural folklore are rich, yet the local horror game market is dominated by Western themes, leaving Indonesian representation thin. Interest among teenagers and young adults in local horror keeps rising, and few mobile games put Nusantara entities at the centre.',
+    },
+    solution: {
+      id: 'Game ini menempatkan entitas dan lokasi Indonesia sebagai inti, bukan sekadar hiasan: setiap peta punya daftar makhluk dan boss sendiri, latarnya mengikuti tempat yang sudah dikenal angker (kuburan, rumah sakit terbengkalai, candi), dan atmosfernya dibangun dari gamelan serta efek suara khas. Kontrolnya dijaga sederhana — joystick virtual dan satu tombol tembak — supaya pemain kasual berusia 10–18 tahun bisa memainkannya tanpa kurva belajar yang curam.',
+      en: 'The game puts Indonesian entities and places at the centre rather than using them as decoration: each map has its own roster of creatures and a boss, the settings follow places already known as haunted (a cemetery, an abandoned hospital, a temple), and the atmosphere is built from gamelan and signature sound effects. Controls stay simple — a virtual joystick and a single fire button — so casual players aged 10–18 can pick it up without a steep learning curve.',
+    },
+    features: [
+      {
+        title: { id: 'Kontrol mobile: joystick virtual dan tombol tembak', en: 'Mobile controls: virtual joystick and fire button' },
+        detail: {
+          id: 'Gerakan diatur joystick virtual di sisi kiri, sedangkan tombol tembak ada di sisi kanan, jadi kedua ibu jari bekerja tanpa perlu memindahkan tangan dari layar.',
+          en: 'Movement uses the virtual joystick on the left and the fire button sits on the right, so both thumbs work without leaving the screen.',
+        },
+      },
+      {
+        title: { id: 'Senjata api sederhana dan kemampuan penyembuhan', en: 'A simple firearm and a healing ability' },
+        detail: {
+          id: 'Senjata utama karakter adalah senjata api sederhana, dan ability penyembuhan memulihkan kesehatan saat pertarungan berlangsung lama.',
+          en: 'The character\u2019s main weapon is a simple firearm, and the healing ability restores health when a fight drags on.',
+        },
+      },
+      {
+        title: { id: 'Entitas mistis Indonesia di tiap peta', en: 'Indonesian mythical entities on every map' },
+        detail: {
+          id: 'Kuburan Angker dihuni Banaspati yang melayang dan berapi, Tuyul yang kecil dan lincah, serta Genderuwo; Rumah Sakit Terbengkalai diisi Suster Ngesot yang lambat tapi kuat, Pocong yang melompat cepat, dan Kuntilanak sebagai boss.',
+          en: 'The Haunted Cemetery holds the floating, fiery Banaspati, the small and nimble Tuyul, and the Genderuwo; the Abandoned Hospital is patrolled by the slow but strong Suster Ngesot, the fast-jumping Pocong, and the Kuntilanak as boss.',
+        },
+      },
+      {
+        title: { id: 'Boss di akhir setiap peta', en: 'A boss at the end of every map' },
+        detail: {
+          id: 'Setiap peta ditutup satu boss yang jauh lebih kuat dari musuh biasa, sehingga tiap level punya puncaknya sendiri dan pemain punya target yang jelas.',
+          en: 'Each map closes with a boss far stronger than the regular enemies, giving every level its own peak and the player a clear target.',
+        },
+      },
+      {
+        title: { id: 'Atmosfer gamelan dan audio horor', en: 'Gamelan atmosphere and horror audio' },
+        detail: {
+          id: 'Musik gamelan yang menyeramkan dan suara ambient seperti tangisan perempuan dari kejauhan membangun ketegangan tanpa bergantung pada jumpscare.',
+          en: 'Eerie gamelan music and ambient sounds such as a woman crying in the distance build tension without relying on jumpscares.',
+        },
+      },
+      {
+        title: { id: 'Peta berikutnya: Candi Tua', en: 'Next map: the Ancient Temple' },
+        detail: {
+          id: 'Rencana lanjutan menambah candi kuno yang terbengkalai di tengah hutan, dengan Buto Ijo yang lambat tapi kuat, Leak yang cepat dan sulit dideteksi, serta Ratu Arca sebagai boss.',
+          en: 'The follow-up plan adds an abandoned ancient temple in the middle of a forest, with the slow but strong Buto Ijo, the fast and hard-to-detect Leak, and Ratu Arca as boss.',
+        },
+      },
+    ],
+    metrics: [
+      { value: '2', label: { id: 'peta', en: 'maps' } },
+      { value: '6', label: { id: 'entitas mistis', en: 'mythical entities' } },
+    ],
+    stack: ['Unity3D', 'C#', 'Game 2D', 'Mobile'],
+    cover: '/images/projects/phantom-hunter.webp',
+    gallery: ['/images/projects/phantom-hunter.webp'],
+    links: {},
+  },
+
+  {
+    slug: 'kartu-buah',
+    name: 'Game Edukasi Kartu Buah',
+    category: 'game',
+    year: '2025',
+    featured: false,
+    status: 'shipped',
+    role: { id: 'Programmer', en: 'Programmer' },
+    tagline: {
+      id: 'Game edukasi kartu buah untuk anak: mode Belajar membahas materi buah-buahan, mode Bermain memindahkan kartu buah lewat drag and drop.',
+      en: 'An educational fruit-card game for children: Belajar mode walks through the fruit material, Bermain mode moves the cards by drag and drop.',
+    },
+    summary: {
+      id: 'Game Edukasi Kartu Buah adalah game 2D untuk anak-anak yang dibangun dengan Unity3D. Dari halaman utama, pemain memilih Belajar untuk membaca materi tentang buah-buahan atau Bermain untuk memindahkan kartu buah ke tempat yang benar lewat drag and drop. Tampilannya dibuat ramah anak — tombol besar, warna cerah, ilustrasi kartun — dengan tombol beranda, pengaturan, dan keluar di sudut layar. Saya mengerjakan bagian pemrograman game ini.',
+      en: 'Game Edukasi Kartu Buah is a 2D game for children built with Unity3D. From the home screen, the player picks Belajar to read through the fruit material or Bermain to move fruit cards into the right place by drag and drop. The interface is made for children — large buttons, bright colours, cartoon illustrations — with home, settings, and exit buttons in the screen corners. I handled the programming for this game.',
+    },
+    problem: {
+      id: 'Anak-anak biasanya mengenal buah-buahan dari buku atau gambar diam, sehingga nama dan bentuknya cepat terlupa. Media yang meminta mereka memindahkan kartu sendiri membuat materi lebih melekat, tetapi game edukasi seperti ini masih sedikit dibanding game hiburan.',
+      en: 'Children usually learn fruits from books or still pictures, so names and shapes fade quickly. Media that asks them to move the cards themselves makes the material stick, yet educational games like this remain scarce next to entertainment titles.',
+    },
+    solution: {
+      id: 'Dua mode dipisah agar belajar dan bermain tidak saling mengganggu: materi dibaca lebih dulu di mode Belajar, lalu diterapkan di mode Bermain lewat kartu yang diseret ke posisi yang benar. Seluruh layar memakai tombol besar, warna cerah, dan ilustrasi kartun supaya anak usia dini bisa memakainya sendiri.',
+      en: 'Two modes keep learning and play from getting in each other\u2019s way: the material is read first in Belajar mode, then applied in Bermain mode by dragging cards into the right place. Every screen uses large buttons, bright colours, and cartoon illustrations so a young child can use it unaided.',
+    },
+    features: [
+      {
+        title: { id: 'Mode Belajar berisi materi buah-buahan', en: 'Belajar mode covers the fruit material' },
+        detail: {
+          id: 'Mode Belajar menyajikan materi tentang buah-buahan sebelum anak masuk ke permainan, jadi bermain tetap punya konteks belajar.',
+          en: 'Belajar mode presents the fruit material before the child enters the game, so play keeps a learning context.',
+        },
+      },
+      {
+        title: { id: 'Mode Bermain dengan drag and drop kartu', en: 'Bermain mode with drag-and-drop cards' },
+        detail: {
+          id: 'Di mode Bermain, kartu buah dipindahkan dengan drag and drop ke tempat yang benar; gerakan menyeret membuat anak aktif memilih, bukan sekadar menonton.',
+          en: 'In Bermain mode, fruit cards are moved by drag and drop into the right place; dragging makes the child choose actively instead of just watching.',
+        },
+      },
+      {
+        title: { id: 'Navigasi ramah anak', en: 'Child-friendly navigation' },
+        detail: {
+          id: 'Tombol beranda, pengaturan, dan keluar tersedia di sudut layar, dengan tombol besar dan ilustrasi kartun supaya anak bisa berpindah halaman sendiri.',
+          en: 'Home, settings, and exit buttons sit in the screen corners, with large buttons and cartoon illustrations so a child can move between pages alone.',
+        },
+      },
+      {
+        title: { id: 'Dibangun dengan Unity3D', en: 'Built with Unity3D' },
+        detail: {
+          id: 'Proyek disusun di Unity3D dengan skrip C#, memakai aset 2D dan latar berlapis — langit, bukit, rumput — yang membentuk pemandangan taman.',
+          en: 'The project is assembled in Unity3D with C# scripts, using 2D assets and layered scenery — sky, hills, grass — to build the garden backdrop.',
+        },
+      },
+    ],
+    metrics: [
+      { value: '2', label: { id: 'mode', en: 'modes' } },
+      { value: '2D', label: { id: 'dimensi', en: 'dimensions' } },
+    ],
+    stack: ['Unity3D', 'C#', 'Game 2D'],
+    cover: '/images/projects/kartu-buah.webp',
+    gallery: ['/images/projects/kartu-buah.webp'],
+    links: {},
+  },
+
+  {
+    slug: 'eksplorasi-benda',
+    name: 'Eksplorasi Benda',
+    category: 'game',
+    year: '2024',
+    featured: false,
+    status: 'shipped',
+    role: {
+      id: 'Report writer — dokumentasi pengembangan MDLC',
+      en: 'Report writer — MDLC development documentation',
+    },
+    tagline: {
+      id: 'Game edukasi Android untuk anak 6–8 tahun: mengenal sifat benda padat, cair, dan gas lewat materi, kuis pilihan ganda, dan latihan drag and drop.',
+      en: 'An Android educational game for children aged 6–8: learning the properties of solid, liquid, and gas through material, a multiple-choice quiz, and a drag-and-drop exercise.',
+    },
+    summary: {
+      id: 'Eksplorasi Benda adalah game edukasi untuk anak usia 6–8 tahun yang dikembangkan tim Technovation dengan metode MDLC (Multimedia Development Life Cycle): analisis, desain, pengumpulan material, assembly, testing, dan distribusi. Materi dibagi menurut sifat benda, lalu diuji lewat Latihan 1 berupa pilihan ganda bernomor dan Latihan 2 berupa drag and drop benda ke kardus yang sesuai, lengkap dengan skor dan persentase level. Aplikasinya dibangun dengan Adobe Animate untuk Android. Saya menulis laporan pengembangannya, dari analisis dan perancangan sampai pengujian dan distribusi.',
+      en: 'Eksplorasi Benda is an educational game for children aged 6–8, developed by team Technovation with the MDLC (Multimedia Development Life Cycle) method: analysis, design, material collecting, assembly, testing, and distribution. The material is split by property of matter, then tested through Exercise 1, a numbered multiple-choice quiz, and Exercise 2, dragging objects into the matching box, complete with a score and level percentage. The app was built in Adobe Animate for Android. I wrote the development report, from analysis and design through testing and distribution.',
+    },
+    problem: {
+      id: 'Game untuk anak di pasaran lebih banyak berfungsi sebagai hiburan daripada sarana belajar, sementara sifat benda — padat, cair, dan gas — masih abstrak untuk kelas awal sekolah dasar. Materi seperti ini butuh media yang bisa dicoba langsung, bukan hanya dibaca.',
+      en: 'Games for children mostly serve as entertainment rather than a learning tool, while the properties of matter — solid, liquid, and gas — remain abstract for the early school years. Material like this needs media children can try directly, not just read.',
+    },
+    solution: {
+      id: 'Aplikasi disusun mengikuti MDLC sehingga setiap tahap punya keluaran yang jelas: flowchart, storyboard, dan struktur menu sebelum dibangun, lalu pengujian alpha oleh tim dan beta oleh pengguna sebelum distribusi. Di dalam game, materi ditemani maskot, latihan pilihan ganda memberi nilai, dan latihan drag and drop membuat anak memilih sendiri benda mana yang masuk kategori padat, cair, atau gas.',
+      en: 'The app follows MDLC so every stage has a clear output: flowchart, storyboard, and menu structure before build, then alpha testing by the team and beta testing with users before distribution. Inside the game, a mascot accompanies the material, the multiple-choice exercise returns a score, and the drag-and-drop exercise has the child decide which objects belong to the solid, liquid, or gas category.',
+    },
+    features: [
+      {
+        title: { id: 'Materi tiga sifat benda', en: 'Material on the three properties of matter' },
+        detail: {
+          id: 'Materi membahas benda padat, cair, dan gas lewat contoh sehari-hari — es balok, air, awan, bola basket — ditemani maskot yang menunjuk dan menjelaskan.',
+          en: 'The material covers solid, liquid, and gas through everyday examples — an ice block, water, clouds, a basketball — with a mascot that points and explains.',
+        },
+      },
+      {
+        title: { id: 'Latihan 1: pilihan ganda bernomor', en: 'Exercise 1: numbered multiple choice' },
+        detail: {
+          id: 'Soal pilihan ganda dengan nomor soal yang bisa diklik untuk berpindah soal, dan nilai keluar sesuai jumlah jawaban yang benar.',
+          en: 'Multiple-choice questions with clickable question numbers for jumping between them, and a score that follows the number of correct answers.',
+        },
+      },
+      {
+        title: { id: 'Latihan 2: drag and drop ke kardus', en: 'Exercise 2: drag and drop into boxes' },
+        detail: {
+          id: 'Benda contoh diseret ke kardus sesuai sifatnya — padat, cair, atau gas — sehingga anak mempraktikkan pengelompokan, bukan menghafal.',
+          en: 'Sample objects are dragged into the box matching their property — solid, liquid, or gas — so the child practises sorting instead of memorising.',
+        },
+      },
+      {
+        title: { id: 'Skor dan persentase level', en: 'Score and level percentage' },
+        detail: {
+          id: 'Setelah latihan, layar skor menampilkan nilai dan pencapaian level dalam bentuk persentase, lalu tombol lanjut membawa anak ke latihan berikutnya.',
+          en: 'After an exercise, the score screen shows the grade and the level reached as a percentage, and a continue button carries the child to the next exercise.',
+        },
+      },
+      {
+        title: { id: 'Aset dari Figma, CorelDRAW, dan Procreate', en: 'Assets from Figma, CorelDRAW, and Procreate' },
+        detail: {
+          id: 'Ilustrasi karakter, tombol, dan benda digambar di CorelDRAW dan Procreate, tata letaknya disusun di Figma, lalu seluruh animasi dan interaksinya dirakit di Adobe Animate untuk perangkat Android.',
+          en: 'Character, button, and object illustrations were drawn in CorelDRAW and Procreate, the layout was put together in Figma, and all animation and interaction were assembled in Adobe Animate for Android devices.',
+        },
+      },
+      {
+        title: { id: 'Dokumentasi MDLC lengkap', en: 'Full MDLC documentation' },
+        detail: {
+          id: 'Sebagai report writer saya menyusun laporan dari analisis, desain, material collecting, assembly, testing, sampai distribution — termasuk flowchart, storyboard, struktur menu, dan daftar 52 aset yang dipakai aplikasi.',
+          en: 'As report writer I produced the report from analysis, design, material collecting, assembly, and testing through distribution — including the flowchart, storyboard, menu structure, and the list of 52 assets used by the app.',
+        },
+      },
+    ],
+    metrics: [
+      { value: '3', label: { id: 'sifat benda', en: 'properties of matter' } },
+      { value: '52', label: { id: 'aset', en: 'assets' } },
+    ],
+    stack: ['Adobe Animate', 'Android', 'Figma', 'CorelDRAW', 'Procreate'],
+    cover: '/images/projects/eksplorasi-benda.webp',
+    gallery: ['/images/projects/eksplorasi-benda.webp'],
+    links: {},
+  },
+
+  {
+    slug: 'greenbytes',
+    name: 'GreenBytes',
+    category: 'desktop',
+    year: '2025',
+    featured: false,
+    status: 'shipped',
+    role: {
+      id: 'Programmer — CRUD kurir dan laporan',
+      en: 'Programmer — courier CRUD and reporting',
+    },
+    tagline: {
+      id: 'Aplikasi desktop admin untuk layanan penjemputan sampah elektronik: dashboard, data kurir, permintaan, penjemputan, tracking, dan ekspor PDF.',
+      en: 'A desktop admin application for an electronic-waste pickup service: dashboard, couriers, requests, pickups, tracking, and PDF export.',
+    },
+    summary: {
+      id: 'GreenBytes adalah aplikasi desktop untuk modul admin layanan penjemputan sampah elektronik. Admin melihat ringkasan total kurir, permintaan, dan penjemputan; mengelola data kurir, permintaan, dan penjemputan lewat layar CRUD; memantau status tracking beserta lokasi terakhir tiap kurir; menelusuri riwayat dengan pencarian dan filter; lalu mengunduh laporan sebagai PDF. Aplikasi dibangun dengan Java Swing mengikuti MVC, dengan MyBatis sebagai lapisan akses data dan MySQL sebagai basis data. Saya mengerjakan CRUD kurir dan bagian laporan dalam tim berlima.',
+      en: 'GreenBytes is a desktop application for the admin side of an electronic-waste pickup service. Admins see a summary of total couriers, requests, and pickups; manage courier, request, and pickup records through CRUD screens; monitor tracking status with each courier\u2019s last location; search and filter pickup history; then download reports as PDF. It is built with Java Swing following MVC, with MyBatis as the data-access layer and MySQL as the database. I built the courier CRUD and the reporting side in a team of five.',
+    },
+    problem: {
+      id: 'Pengelolaan sampah masih banyak memakai jadwal rutin tanpa koordinasi dengan warga, sehingga jadwal tidak sesuai kebutuhan, penjemputan sulit dilacak, data tersebar, dan kinerja kurir sulit diukur. Tanpa satu tempat kerja bersama, admin juga tidak punya cara cepat membuat laporan periodik.',
+      en: 'Waste collection still often runs on fixed schedules with little coordination with residents, so pickups miss actual demand, jobs are hard to trace, records scatter, and courier performance is hard to measure. Without one shared workspace, admins also have no quick way to produce periodic reports.',
+    },
+    solution: {
+      id: 'Seluruh pekerjaan admin dipusatkan di satu aplikasi dengan menu samping yang tetap: dashboard angka kunci, tabel data yang bisa diurutkan dan difilter, formulir dengan validasi input, serta ekspor PDF di tiap modul. Data disimpan di MySQL lewat mapper MyBatis, dan struktur kode dipisah ke controller, model, view, dan db mengikuti MVC supaya tiap bagian bisa dikerjakan anggota tim yang berbeda.',
+      en: 'All admin work sits in one application with a fixed sidebar: a dashboard of key figures, data tables that sort and filter, forms with input validation, and PDF export in every module. Data lives in MySQL behind MyBatis mappers, and the code is split into controller, model, view, and db packages following MVC so different team members can work on separate parts.',
+    },
+    features: [
+      {
+        title: { id: 'Dashboard ringkasan', en: 'Summary dashboard' },
+        detail: {
+          id: 'Halaman utama menampilkan total kurir, total permintaan, dan total penjemputan sekaligus, jadi kondisi layanan terbaca sebelum admin membuka satu pun menu.',
+          en: 'The home screen shows total couriers, total requests, and total pickups together, so the state of the service is readable before opening any menu.',
+        },
+      },
+      {
+        title: { id: 'CRUD kurir dengan ekspor PDF', en: 'Courier CRUD with PDF export' },
+        detail: {
+          id: 'Admin menambah, mengubah, dan menghapus data kurir dari tabel, dengan pesan konfirmasi setelah setiap perubahan, lalu mengunduh seluruh daftar kurir sebagai PDF. Bagian inilah yang saya kerjakan.',
+          en: 'Admins add, edit, and delete courier records from the table, with a confirmation message after each change, then download the whole courier list as a PDF. This is the part I built.',
+        },
+      },
+      {
+        title: { id: 'Permintaan dan status penjemputan', en: 'Requests and pickup status' },
+        detail: {
+          id: 'Permintaan penjemputan dikelola lengkap dengan nama pelanggan, alamat, jenis sampah, berat, dan tanggal, sedangkan status penjemputan memantau nama kurir, waktu, dan status terkini.',
+          en: 'Pickup requests are managed with the customer name, address, waste type, weight, and date, while pickup status tracks the courier, the time, and the current state.',
+        },
+      },
+      {
+        title: { id: 'Tracking dengan lokasi terakhir', en: 'Tracking with last known location' },
+        detail: {
+          id: 'Halaman tracking menampilkan id pemesanan, nama pelanggan, kurir, dan lokasi terakhir; detailnya menyediakan kolom untuk menambah lokasi baru dan menghapus lokasi lama.',
+          en: 'The tracking page lists the order id, customer, courier, and last location; its detail screen offers a field to add a new location and a way to remove old ones.',
+        },
+      },
+      {
+        title: { id: 'Riwayat dengan pencarian dan filter', en: 'History with search and filter' },
+        detail: {
+          id: 'Riwayat penjemputan bisa dicari dan disaring berdasarkan status serta tanggal, sehingga admin tidak perlu menggulir seluruh tabel untuk menemukan satu penjemputan.',
+          en: 'Pickup history can be searched and filtered by status and date, so an admin does not have to scroll the whole table to find one pickup.',
+        },
+      },
+      {
+        title: { id: 'Total berat dan poin', en: 'Total weight and points' },
+        detail: {
+          id: 'Halaman total berat dan poin merangkum berat sampah yang sudah dijemput beserta poin yang diperoleh, sebagai dasar laporan periodik.',
+          en: 'The total weight and points screen summarises the waste collected and the points earned, as the basis for periodic reporting.',
+        },
+      },
+      {
+        title: { id: 'MVC dengan MyBatis dan MySQL', en: 'MVC with MyBatis and MySQL' },
+        detail: {
+          id: 'Kode dipisah ke paket controller, model, view, db, dan lib. Tabel JTable menampilkan data, mapper MyBatis menangani query, dan mybatis-config.xml menyimpan konfigurasi koneksi basis data.',
+          en: 'The code is split into controller, model, view, db, and lib packages. JTable renders the data, MyBatis mappers handle queries, and mybatis-config.xml holds the database connection configuration.',
+        },
+      },
+    ],
+    metrics: [
+      { value: '7', label: { id: 'modul admin', en: 'admin modules' } },
+      { value: '58', label: { id: 'berkas kode', en: 'code files' } },
+    ],
+    stack: ['Java', 'Swing', 'MyBatis', 'MySQL', 'MVC'],
+    cover: '/images/projects/greenbytes.webp',
+    gallery: ['/images/projects/greenbytes.webp'],
     links: {},
   },
 ];
