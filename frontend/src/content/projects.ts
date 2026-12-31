@@ -828,5 +828,114 @@ export const PROJECTS: Omit<Project, 'order'>[] = [
     gallery: ['/images/projects/greenbytes.webp'],
     links: {},
   },
+
+  {
+    slug: 'domba-kuring',
+    name: 'Bukit Domba Kuring',
+    category: 'web-app',
+    year: '2026',
+    featured: false,
+    status: 'shipped',
+    role: {
+      id: 'Pengembang tunggal — antarmuka landing page, panel admin, dan integrasi Supabase',
+      en: 'Sole developer — landing page interface, admin panel, and Supabase integration',
+    },
+    tagline: {
+      id: 'Landing page wisata Bukit Domba Kuring di Sumedang: empat babak cerita, katalog fasilitas, kalkulator biaya ke WhatsApp, dan panel admin yang membuat pengelola mengubah isinya sendiri.',
+      en: 'A tourism landing page for Bukit Domba Kuring in Sumedang: four story chapters, a facility catalogue, a cost calculator wired to WhatsApp, and an admin panel that lets the operator edit the content.',
+    },
+    summary: {
+      id: 'Bukit Domba Kuring adalah situs wisata perbukitan di Tanjungkerta, Sumedang: camping ground, ATV, kolam renang, gazebo, dan atraksi adu domba. Halaman utamanya dibangun dengan React 18, Vite, Tailwind CSS, dan Framer Motion sebagai situs statis, tetapi seluruh isinya dapat diubah pengelola lewat panel /admin yang terautentikasi Supabase. Teks, fasilitas, harga, cerita, dan paket disimpan di PostgreSQL Supabase dengan RLS; foto diunggah ke Supabase Storage. Kalau kredensial Supabase belum diisi, situs tetap tampil penuh dari data statis lokal, dan pengunjung bisa menghitung estimasi biaya lalu mengirim rincian pesanan ke WhatsApp. Situs ini tayang di domba-kuring.site.',
+      en: 'Bukit Domba Kuring is a hill-tourism site in Tanjungkerta, Sumedang: camping ground, ATV, swimming pool, gazebos, and a ram-fighting attraction. Its landing page is built with React 18, Vite, Tailwind CSS, and Framer Motion as a static site, yet the operator can change all of its content through a Supabase-authenticated /admin panel. Text, facilities, prices, stories, and packages live in Supabase PostgreSQL with RLS; photos upload to Supabase Storage. If Supabase credentials are not configured, the site still renders in full from local static data, and visitors can estimate costs and send the order details to WhatsApp. The site runs at domba-kuring.site.',
+    },
+    problem: {
+      id: 'Pengunjung tempat wisata mencari informasi yang pasti sebelum datang: berapa harga camping, apa saja yang bisa dilakukan, dan bagaimana memesan. Pada situs statis biasa, harga dan paket hanya bisa diubah lewat kode dan deploy ulang — padahal pengelola ingin mengganti harga, foto, cerita, nomor WhatsApp, dan jam buka sendiri. Mengirim data pengunjung ke WhatsApp juga tidak boleh bergantung pada tautan yang rusak ketika nomor belum diisi.',
+      en: 'Visitors to a tourist site look for definite information before arriving: what camping costs, what they can do there, and how to book. In an ordinary static site, prices and packages can only change through code and a redeploy — even though the operator wants to edit prices, photos, stories, the WhatsApp number, and opening hours themselves. Sending visitor data to WhatsApp must also not depend on a broken link when the number is unset.',
+    },
+    solution: {
+      id: 'Semua konten punya nilai bawaan di berkas data lokal, lalu ditimpa oleh dokumen dari Supabase (kolom site_settings.content dan tabel fasilitas, cerita, paket) dengan penggabungan bertingkat, sehingga situs tetap utuh saat basis data tidak siap. Panel admin di /admin melindungi tiap penulisan dengan Supabase Auth dan RLS: publik hanya bisa membaca, perubahan hanya untuk pengguna terautentikasi. Kalkulator biaya menyusun pesan rincian pesanan sesuai paket atau jumlah item yang dipilih, dan bila nomor WhatsApp belum diisi antarmuka menampilkan pesan rapi beserta tautan Instagram/TikTok alih-alih membuka URL rusak.',
+      en: 'All content has defaults in local data files, then is overridden by documents from Supabase (the site_settings.content column plus the facilities, stories, and packages tables) through a nested merge, so the site stays intact when the database is not ready. The /admin panel guards every write with Supabase Auth and RLS: the public can only read, and changes are reserved for authenticated users. The cost calculator assembles an order summary from the chosen package or item quantities, and when the WhatsApp number is empty the interface shows a tidy notice with Instagram/TikTok links instead of opening a broken URL.',
+    },
+    features: [
+      {
+        title: { id: 'Landing page bertema Jurnal Petualangan Sunda', en: 'A landing page themed as a Sundanese adventure journal' },
+        detail: {
+          id: 'Preloader Wilujeng Sumping, bilah kemajuan gulir, hero layar penuh dengan parallax, partikel cahaya, dan marquee aktivitas, serta scroll reveal dan transisi berbasis AnimatePresence. Semua animasi mengikuti prefers-reduced-motion, dan komponennya dipisah per bagian: Hero, Stories, Facilities, Packages, Calculator, Location, Footer, dan tombol WhatsApp melayang.',
+          en: 'A Wilujeng Sumping preloader, a scroll progress bar, a full-screen hero with parallax, light particles, and an activities marquee, plus scroll reveals and AnimatePresence transitions. Every animation respects prefers-reduced-motion, and the components are split per section: Hero, Stories, Facilities, Packages, Calculator, Location, Footer, and a floating WhatsApp button.',
+        },
+      },
+      {
+        title: { id: 'Empat babak cerita interaktif', en: 'Four interactive story chapters' },
+        detail: {
+          id: 'Tab Tradisi, Petualangan, Santai, dan Malam mengganti gambar dan narasi dengan AnimatePresence, dengan pil aktif yang bergeser memakai layoutId. Navigasi papan tulis terpenuhi: panah kiri/kanan, Home, dan End memindahkan fokus antar tab, lengkap dengan role tab, aria-selected, dan aria-controls.',
+          en: 'The Tradisi, Petualangan, Santai, and Malam tabs swap image and narrative through AnimatePresence, with an active pill sliding via layoutId. Keyboard navigation is complete: left/right arrows, Home, and End move focus between tabs, with role tab, aria-selected, and aria-controls.',
+        },
+      },
+      {
+        title: { id: 'Katalog fasilitas dengan filter, pencarian, dan galeri modal', en: 'Facility catalogue with filters, search, and a gallery modal' },
+        detail: {
+          id: 'Tiga belas fasilitas tersusun dalam kisi dan bisa disaring per kategori (Petualangan, Menginap, Santai, Umum) atau dicari langsung pada nama, kategori, deskripsi, dan label harga. Kartu membuka modal berisi galeri multi-foto dengan tombol sebelumnya/berikutnya, thumbnail, indikator nomor, geser sentuh di perangkat sentuh, dan tombol Esc, ditambah tombol pesan ke WhatsApp yang sudah terisi nama fasilitas.',
+          en: 'Thirteen facilities sit in a grid and can be filtered by category (Adventure, Lodging, Leisure, General) or searched directly across name, category, description, and price label. Cards open a modal with a multi-photo gallery: previous/next buttons, thumbnails, a numbered indicator, touch swipe, and Esc, plus a WhatsApp order button pre-filled with the facility name.',
+        },
+      },
+      {
+        title: { id: 'Paket siap pilih dan kalkulator biaya ke WhatsApp', en: 'Ready-made packages and a cost calculator that sends to WhatsApp' },
+        detail: {
+          id: 'Tiga paket (Camping Mandiri, Camping Berdua Lengkap, Seru Seharian) mengisi jumlah item di kalkulator lalu menggulir ke sana. Kalkulator mengatur delapan item dengan tombol − dan + (maksimal 50 per item), menerima nama pengunjung dan tanggal rencana datang, menghitung subtotal dan total, lalu menyusun pesan pesanan yang dibersihkan dari karakter berbahaya sebelum dibuka di wa.me.',
+          en: 'Three packages (Camping Mandiri, Camping Berdua Lengkap, Seru Seharian) set the item quantities in the calculator and scroll to it. The calculator adjusts eight items with − and + buttons (capped at 50 each), accepts visitor name and planned date, computes subtotals and total, then builds an order message stripped of dangerous characters before opening wa.me.',
+        },
+      },
+      {
+        title: { id: 'Panel admin Supabase dengan lima tab', en: 'Supabase admin panel with five tabs' },
+        detail: {
+          id: '/admin/login memakai email dan kata sandi Supabase Auth, dan rute /admin dijaga ProtectedRoute. Dasbor punya lima tab — Konten Landing Page, Pengaturan Umum, Fasilitas & Harga, Cerita, dan Paket — ditambah pencarian langsung yang melompat ke tab dan bagian konten yang cocok. Formulir divalidasi dengan skema Zod sebelum dikirim ke Supabase.',
+          en: '/admin/login uses Supabase Auth email and password, and the /admin route is guarded by ProtectedRoute. The dashboard has five tabs — Landing Page Content, General Settings, Facilities & Prices, Stories, and Packages — plus live search that jumps to the matching tab and content section. Forms are validated with Zod schemas before being sent to Supabase.',
+        },
+      },
+      {
+        title: { id: 'Unggah foto ke Supabase Storage dengan batas aman', en: 'Photo upload to Supabase Storage with safe limits' },
+        detail: {
+          id: 'Pengunggah gambar menerima JPG, PNG, dan WEBP sampai 2 MB, memeriksa tipe dan ukuran sebelum mengirim, lalu menyimpan berkas ke bucket wisata-images di folder fasilitas. Foto yang dihapus dari daftar ikut dihapus dari Storage, dan fasilitas yang kolom gambarnya kosong di basis data jatuh ke foto statis lokal.',
+          en: 'The image uploader accepts JPG, PNG, and WEBP up to 2 MB, checks type and size before uploading, then stores files in the wisata-images bucket under the facilities folder. A photo removed from the list is also deleted from Storage, and a facility whose database image column is empty falls back to local static photos.',
+        },
+      },
+      {
+        title: { id: 'Skema Supabase dengan RLS dan seed idempoten', en: 'Supabase schema with RLS and an idempotent seed' },
+        detail: {
+          id: 'supabase/schema.sql membuat empat tabel (site_settings, facilities, stories, packages), dua belas kebijakan RLS — baca publik untuk keempat tabel dan storage, tulis hanya untuk authenticated — trigger updated_at, bucket wisata-images, serta seed 13 fasilitas, 4 cerita, dan 3 paket. Skrip aman dijalankan ulang, dan migrasi update-villa.sql menyelaraskan harga Villa menjadi Rp700.000 per malam.',
+          en: 'supabase/schema.sql creates four tables (site_settings, facilities, stories, packages), twelve RLS policies — public read on all four tables and storage, writes only for authenticated users — updated_at triggers, the wisata-images bucket, and seeds for 13 facilities, 4 stories, and 3 packages. The script is safe to re-run, and update-villa.sql aligns the Villa price to Rp700,000 per night.',
+        },
+      },
+      {
+        title: { id: 'Fallback statis dan keamanan deploy', en: 'Static fallback and deployment hardening' },
+        detail: {
+          id: 'Tanpa env Supabase, seluruh halaman memakai data wisataData.js dan siteContent.js; konten dari basis data digabung di atas nilai bawaan itu. vercel.json memasang rewrite SPA dan header CSP, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, serta HSTS. URL eksternal hanya diterima bila https, teks masukan dibersihkan, robots.txt menutup /admin, dan index.html memuat canonical, Open Graph, serta JSON-LD TouristAttraction.',
+          en: 'Without Supabase env vars, the whole page uses wisataData.js and siteContent.js; database content merges on top of those defaults. vercel.json sets the SPA rewrite and headers for CSP, nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, and HSTS. External URLs are accepted only over https, input text is sanitised, robots.txt disallows /admin, and index.html carries the canonical URL, Open Graph tags, and TouristAttraction JSON-LD.',
+        },
+      },
+    ],
+    metrics: [
+      { value: '13', label: { id: 'fasilitas katalog', en: 'catalogue facilities' } },
+      { value: '4', label: { id: 'babak cerita', en: 'story chapters' } },
+      { value: '5', label: { id: 'tab panel admin', en: 'admin panel tabs' } },
+      { value: '12', label: { id: 'kebijakan RLS', en: 'RLS policies' } },
+    ],
+    stack: [
+      'React 18',
+      'Vite 6',
+      'Tailwind CSS',
+      'Framer Motion',
+      'React Router 7',
+      'Supabase',
+      'Zod',
+      'Vercel',
+    ],
+    cover: '/images/projects/domba-kuring.webp',
+    gallery: ['/images/projects/domba-kuring.webp'],
+    links: {
+      demo: 'https://domba-kuring.site/',
+      repo: 'https://github.com/AldiPradanahakim/domba-kuring',
+    },
+  },
 ];
 
